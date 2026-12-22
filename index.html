@@ -1,1 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>無名之主｜線上展覽</title>
+    <!-- 引入 Google Fonts：Noto Serif TC（標題）與 Noto Sans TC（內文） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-white': '#F7F6F2',
+                        'pale-blue': '#ECEFF1',
+                        'ink-dark': '#2B2F33',
+                        'ink-muted': '#55606A',
+                        'gold-line': '#B8A27A',
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 基礎排版與平滑捲動設定 */
+        body {
+            background-color: #F7F6F2;
+            color: #2B2F33;
+            font-family: "Noto Sans TC", sans-serif;
+            font-size: 16px;
+            line-height: 1.85;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        @media (min-width: 768px) {
+            body {
+                font-size: 17px;
+            }
+        }
 
+        /* 微弱的捲動淡入效果 */
+        .fade-section {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+        }
+        .fade-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 導覽列毛玻璃微透質感 */
+        .nav-glass {
+            background-color: rgba(247, 246, 242, 0.92);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="bg-warm-white text-ink-dark selection:bg-gold-line/20 selection:text-ink-dark">
+
+    <!-- 頂部固定導覽列 -->
+    <header class="fixed top-0 left-0 right-0 z-50 nav-glass border-b border-gold-line/30">
+        <div class="max-w-6xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
+            <!-- 展名標誌 -->
+            <a href="#hero" class="font-serif text-lg tracking-[0.2em] text-ink-dark hover:text-ink-muted transition-colors whitespace-nowrap">
+                無名之主
+            </a>
+
+            <!-- 桌面版導覽連結 -->
+            <nav class="hidden lg:flex items-center space-x-5 text-[13px] tracking-wider text-ink-muted">
+                <a href="#hero" class="hover:text-ink-dark transition-colors">首頁</a>
+                <a href="#sec-01" class="hover:text-ink-dark transition-colors">01 議題背景</a>
+                <a href="#sec-02" class="hover:text-ink-dark transition-colors">02 生命故事</a>
+                <a href="#sec-03" class="hover:text-ink-dark transition-colors">03 家庭關係</a>
+                <a href="#sec-04" class="hover:text-ink-dark transition-colors">04 高齡照顧</a>
+                <a href="#sec-05" class="hover:text-ink-dark transition-colors">05 影像紀錄</a>
+                <a href="#sec-06" class="hover:text-ink-dark transition-colors">06 互動反思</a>
+            </nav>
+
+            <!-- 手機版選單按鈕 -->
+            <button id="menu-btn" aria-label="開啟選單" class="lg:hidden p-2 text-ink-dark focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.2">
+                    <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+                    <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- 手機版收合選單 -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-warm-white border-b border-gold-line/30 px-6 py-5 space-y-3 text-sm tracking-wider text-ink-muted">
+            <a href="#hero" class="block py-1.5 hover:text-ink-dark mobile-link">首頁</a>
+            <a href="#sec-01" class="block py-1.5 hover:text-ink-dark mobile-link">01 議題背景</a>
+            <a href="#sec-02" class="block py-1.5 hover:text-ink-dark mobile-link">02 生命故事</a>
+            <a href="#sec-03" class="block py-1.5 hover:text-ink-dark mobile-link">03 家庭關係</a>
+            <a href="#sec-04" class="block py-1.5 hover:text-ink-dark mobile-link">04 高齡照顧</a>
+            <a href="#sec-05" class="block py-1.5 hover:text-ink-dark mobile-link">05 影像紀錄</a>
+            <a href="#sec-06" class="block py-1.5 hover:text-ink-dark mobile-link">06 互動反思</a>
+            <div class="border-t border-gold-line/30 my-2"></div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. 首頁（Hero） -->
+        <section id="hero" class="min-h-screen flex flex-col justify-center items-center px-6 pt-24 pb-20 text-center relative bg-warm-white">
+            <div class="max-w-3xl mx-auto fade-section visible">
+                <p class="text-xs md:text-sm tracking-[0.22em] text-ink-muted mb-10 md:mb-12">
+                    中國文化大學大眾傳播學系
+                </p>
+
+                <!-- 淡金極簡垂直細線 -->
+                <div class="w-px h-10 bg-gold-line/70 mx-auto mb-8"></div>
+
+                <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-light tracking-[0.28em] text-ink-dark pl-[0.28em] mb-6">
+                    無名之主
+                </h1>
+
+                <p class="font-serif text-base md:text-lg tracking-[0.12em] text-ink-muted mb-12">
+                    看見被忽略的生命，重新思考人與人的連結
+                </p>
+
+                <div class="w-16 h-px bg-gold-line mx-auto mb-10"></div>
+
+                <p class="font-serif text-2xl sm:text-3xl md:text-4xl font-light tracking-[0.15em] text-ink-dark mb-10">
+                    他有名字。只是沒有人來。
+                </p>
+
+                <p class="text-sm sm:text-base text-ink-muted max-w-xl mx-auto leading-[1.95] mb-14 font-light">
+                    本展探討「有名無主」現象、人際關係的斷鏈，以及在一個獨自生活的日常裡，究竟誰會第一個發現異狀。
+                </p>
+
+                <a href="#sec-01" class="inline-block border border-gold-line px-10 py-3.5 text-sm tracking-[0.22em] text-ink-dark hover:bg-gold-line/10 transition-colors rounded-sm">
+                    進入展間
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. 第一區｜議題背景 -->
+        <section id="sec-01" class="py-24 md:py-32 px-6 bg-pale-blue border-t border-gold-line/20">
+            <div class="max-w-5xl mx-auto fade-section">
+                <div class="mb-14 md:mb-16">
+                    <span class="font-serif text-sm tracking-[0.2em] text-gold-line block mb-2">01</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-light tracking-[0.14em] text-ink-dark">議題背景</h2>
+                    <div class="w-12 h-px bg-gold-line mt-5"></div>
+                </div>
+
+                <!-- 三個概念區分（三欄卡片） -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-20">
+                    <article class="border border-gold-line/60 bg-warm-white/80 p-7 md:p-8 rounded-sm">
+                        <h3 class="font-serif text-xl tracking-[0.12em] text-ink-dark mb-4 pb-3 border-b border-gold-line/30">
+                            獨居
+                        </h3>
+                        <p class="text-ink-muted text-[15px] md:text-base leading-[1.9]">
+                            指居住型態上單獨居住於一戶。獨居是一種生活選擇或生命階段的狀態，獨居不等於孤立。
+                        </p>
+                    </article>
+
+                    <article class="border border-gold-line/60 bg-warm-white/80 p-7 md:p-8 rounded-sm">
+                        <h3 class="font-serif text-xl tracking-[0.12em] text-ink-dark mb-4 pb-3 border-b border-gold-line/30">
+                            孤立
+                        </h3>
+                        <p class="text-ink-muted text-[15px] md:text-base leading-[1.9]">
+                            指缺乏穩定的社會支持網絡與日常情感連結。即使與人同住，也可能處於心理與社會的孤立之中。
+                        </p>
+                    </article>
+
+                    <article class="border border-gold-line/60 bg-warm-white/80 p-7 md:p-8 rounded-sm">
+                        <h3 class="font-serif text-xl tracking-[0.12em] text-ink-dark mb-4 pb-3 border-b border-gold-line/30">
+                            有名無主
+                        </h3>
+                        <p class="text-ink-muted text-[15px] md:text-base leading-[1.9]">
+                            指往生者身分可確認（有姓名、戶籍），但經公告尋親後，仍無親屬出面認領或處理身後事的情況。
+                        </p>
+                    </article>
+                </div>
+
+                <!-- 數據呈現 -->
+                <div class="border-t border-b border-gold-line/50 py-10 md:py-12 space-y-10">
+                    <div>
+                        <p class="font-serif text-lg md:text-xl text-ink-dark leading-[1.9] mb-3">
+                            《報導者》盤點 2020 年至 2026 年 6 月共 <span class="font-medium border-b border-gold-line/70 pb-0.5">2,850</span> 筆政府死亡公告，「有名無主」案件 2020 年 <span class="font-medium border-b border-gold-line/70 pb-0.5">74</span> 件、2025 年 <span class="font-medium border-b border-gold-line/70 pb-0.5">730</span> 件，公告尋親近一個月後仍有 <span class="font-medium border-b border-gold-line/70 pb-0.5">95%</span> 無親屬認領。
+                        </p>
+                    </div>
+
+                    <div class="w-full h-px bg-gold-line/25"></div>
+
+                    <div>
+                        <p class="font-serif text-lg md:text-xl text-ink-dark leading-[1.9] mb-3">
+                            「有名無主」往生者中，未滿 65 歲占 <span class="font-medium border-b border-gold-line/70 pb-0.5">35.5%</span>。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 第二區｜生命故事 -->
+        <section id="sec-02" class="py-24 md:py-32 px-6 bg-warm-white border-t border-gold-line/20">
+            <div class="max-w-5xl mx-auto fade-section">
+                <div class="mb-10 md:mb-12">
+                    <span class="font-serif text-sm tracking-[0.2em] text-gold-line block mb-2">02</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-light tracking-[0.14em] text-ink-dark">生命故事</h2>
+                    <div class="w-12 h-px bg-gold-line mt-5"></div>
+                </div>
+
+                <p class="text-ink-muted max-w-3xl leading-[1.95] mb-14">
+                    本展尊重逝者隱私與倫理，不刊登未經授權之個人生命故事、姓名、住處或案件細節。以下僅呈現「有名無主」案件背後，幾類第一線工作者的角色位置：
+                </p>
+
+                <!-- 三張簡約文字卡 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                    <div class="border-t border-gold-line pt-6 pb-4">
+                        <h3 class="font-serif text-xl tracking-[0.1em] text-ink-dark mb-4">里長</h3>
+                        <p class="text-ink-muted text-[15px] md:text-base leading-[1.9]">
+                            在社區第一線接收鄰里通報、協助聯繫已知家屬、並與相關單位確認居住狀況。
+                        </p>
+                    </div>
+
+                    <div class="border-t border-gold-line pt-6 pb-4">
+                        <h3 class="font-serif text-xl tracking-[0.1em] text-ink-dark mb-4">公務員<span class="block text-sm font-sans text-ink-muted mt-1 tracking-normal">（戶政、警政、社政等）</span></h3>
+                        <p class="text-ink-muted text-[15px] md:text-base leading-[1.9]">
+                            負責身分比對、戶籍與親屬清查、依法發布死亡認領公告與行政流程協調。
+                        </p>
+                    </div>
+
+                    <div class="border-t border-gold-line pt-6 pb-4">
+                        <h3 class="font-serif text-xl tracking-[0.1em] text-ink-dark mb-4">殯葬業者</h3>
+                        <p class="text-ink-muted text-[15px] md:text-base leading-[1.9]">
+                            於無家屬認領的情況下，依相關規範協助大體接運、安置與後續身後事宜的執行。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 第三區｜家庭關係 -->
+        <section id="sec-03" class="py-24 md:py-32 px-6 bg-pale-blue border-t border-gold-line/20">
+            <div class="max-w-4xl mx-auto fade-section">
+                <div class="mb-12">
+                    <span class="font-serif text-sm tracking-[0.2em] text-gold-line block mb-2">03</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-light tracking-[0.14em] text-ink-dark">家庭關係</h2>
+                    <div class="w-12 h-px bg-gold-line mt-5"></div>
+                </div>
+
+                <p class="text-ink-muted text-base md:text-lg leading-[2] mb-20 max-w-2xl">
+                    隨著家庭結構變小、人口流動增加，原本緊密的親屬支持網絡逐漸變薄。關係的斷裂往往不是戲劇性的決裂，而是日復一日沒有開口的沉默。
+                </p>
+
+                <!-- 兩個置中大字提問（以淡金細線上下夾框，留白充足） -->
+                <div class="space-y-12 md:space-y-16 text-center">
+                    <div class="border-t border-b border-gold-line/70 py-12 md:py-16 px-4">
+                        <p class="font-serif text-2xl sm:text-3xl md:text-4xl font-light tracking-[0.12em] text-ink-dark leading-relaxed">
+                            「上一次和家人說話是什麼時候？」
+                        </p>
+                    </div>
+
+                    <div class="border-t border-b border-gold-line/70 py-12 md:py-16 px-4">
+                        <p class="font-serif text-2xl sm:text-3xl md:text-4xl font-light tracking-[0.12em] text-ink-dark leading-relaxed">
+                            「如果三天沒消息，誰會發現？」
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 第四區｜高齡照顧 -->
+        <section id="sec-04" class="py-24 md:py-32 px-6 bg-warm-white border-t border-gold-line/20">
+            <div class="max-w-5xl mx-auto fade-section">
+                <div class="mb-14">
+                    <span class="font-serif text-sm tracking-[0.2em] text-gold-line block mb-2">04</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-light tracking-[0.14em] text-ink-dark">高齡照顧</h2>
+                    <div class="w-12 h-px bg-gold-line mt-5"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-12 items-start">
+                    <!-- 數據卡 -->
+                    <div class="lg:col-span-5 border border-gold-line/70 bg-pale-blue/50 p-8 md:p-10 rounded-sm">
+                        <p class="text-xs tracking-[0.18em] text-ink-muted mb-4">統計基準：2025 年 6 月底</p>
+                        <h3 class="font-serif text-base tracking-[0.1em] text-ink-dark mb-6">65 歲以上一人戶長者</h3>
+                        <div class="space-y-2 mb-6">
+                            <p class="font-serif text-4xl md:text-5xl font-light text-ink-dark tracking-wider">
+                                118.2 <span class="text-lg font-sans text-ink-muted">萬人</span>
+                            </p>
+                            <p class="text-sm text-ink-muted tracking-wide">
+                                占長者總數 <span class="text-ink-dark font-medium">25.8%</span>
+                            </p>
+                        </div>
+                        <div class="border-t border-gold-line/40 pt-4">
+                        </div>
+                    </div>
+
+                    <!-- 社區關懷資源查詢方向 -->
+                    <div class="lg:col-span-7 lg:pl-6">
+                        <h3 class="font-serif text-xl tracking-[0.12em] text-ink-dark mb-6">
+                            社區關懷資源查詢方向
+                        </h3>
+                        <p class="text-xs text-ink-muted mb-8">
+                            （本展不刊登未經查核之個別地址與電話，僅提供官方查詢方向）
+                        </p>
+                        <ul class="space-y-6">
+                            <li class="flex items-start gap-4 border-b border-gold-line/30 pb-6">
+                                <span class="font-serif text-gold-line text-sm mt-1">01</span>
+                                <p class="text-ink-muted text-[15px] md:text-base leading-[1.9]">
+                                    可透過各縣市政府社會局官網查詢「社區照顧關懷據點」與「獨居老人服務」。
+                                </p>
+                            </li>
+                            <li class="flex items-start gap-4 border-b border-gold-line/30 pb-6">
+                                <span class="font-serif text-gold-line text-sm mt-1">02</span>
+                                <p class="text-ink-muted text-[15px] md:text-base leading-[1.9]">
+                                    可透過衛生福利部官方入口查詢「長照 2.0 相關資源與諮詢管道」。
+                                </p>
+                            </li>
+                            <li class="flex items-start gap-4 pb-2">
+                                <span class="font-serif text-gold-line text-sm mt-1">03</span>
+                                <p class="text-ink-muted text-[15px] md:text-base leading-[1.9]">
+                                    可就近向戶籍或居住地之區公所、里辦公處詢問社區鄰里互助資源。
+                                </p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 第五區｜影像紀錄（純文字、留白與排版） -->
+        <section id="sec-05" class="py-28 md:py-36 px-6 bg-pale-blue border-t border-gold-line/20">
+            <div class="max-w-3xl mx-auto fade-section">
+                <div class="mb-20 text-center">
+                    <span class="font-serif text-sm tracking-[0.2em] text-gold-line block mb-2">05</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-light tracking-[0.14em] text-ink-dark">影像紀錄</h2>
+                    <div class="w-12 h-px bg-gold-line mx-auto mt-5"></div>
+                </div>
+
+                <!-- 三段靜謐的純文字場景 -->
+                <div class="space-y-24 md:space-y-28">
+                    <div class="text-center md:text-left md:pl-8">
+                        <span class="text-xs tracking-[0.25em] text-gold-line block mb-4">場景一</span>
+                        <p class="font-serif text-xl sm:text-2xl md:text-[26px] font-light tracking-[0.12em] text-ink-dark leading-[2]">
+                            門口。鞋子整齊地擺著，<br class="hidden sm:inline">只夠一個人穿的空間。
+                        </p>
+                    </div>
+
+                    <div class="w-16 h-px bg-gold-line/50 mx-auto"></div>
+
+                    <div class="text-center md:text-right md:pr-8">
+                        <span class="text-xs tracking-[0.25em] text-gold-line block mb-4">場景二</span>
+                        <p class="font-serif text-xl sm:text-2xl md:text-[26px] font-light tracking-[0.12em] text-ink-dark leading-[2]">
+                            餐桌。只煮一人份的晚餐，<br class="hidden sm:inline">電視開著，是屋裡唯一的聲音。
+                        </p>
+                    </div>
+
+                    <div class="w-16 h-px bg-gold-line/50 mx-auto"></div>
+
+                    <div class="text-center">
+                        <span class="text-xs tracking-[0.25em] text-gold-line block mb-4">場景三</span>
+                        <p class="font-serif text-xl sm:text-2xl md:text-[26px] font-light tracking-[0.12em] text-ink-dark leading-[2]">
+                            手機。螢幕亮起來，多半是帳單通知、廣告推播，<br class="hidden sm:inline">很少是「你最近還好嗎？」
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. 第六區｜互動反思 -->
+        <section id="sec-06" class="py-24 md:py-32 px-6 bg-warm-white border-t border-gold-line/20">
+            <div class="max-w-5xl mx-auto fade-section">
+                <div class="mb-6">
+                    <span class="font-serif text-sm tracking-[0.2em] text-gold-line block mb-2">06</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-light tracking-[0.14em] text-ink-dark">互動反思</h2>
+                    <div class="w-12 h-px bg-gold-line mt-5"></div>
+                </div>
+
+                <p class="text-xs md:text-sm text-ink-muted mb-14">
+                    本展示區目前為本機瀏覽暫存（localStorage），未串接後端資料庫，不蒐集個人資料，亦完全不記名。
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+                    <!-- 【感受留言區】 -->
+                    <div>
+                        <h3 class="font-serif text-xl tracking-[0.12em] text-ink-dark mb-3">感受留言區</h3>
+                        <p class="text-sm text-ink-muted mb-6">看展後，是否有哪一句話停留在心裡？</p>
+
+                        <form id="comment-form" class="mb-10">
+                            <textarea
+                                id="comment-input"
+                                rows="4"
+                                placeholder="不記名，寫下你的感受..."
+                                class="w-full bg-warm-white border border-gold-line/60 p-4 text-sm md:text-base text-ink-dark placeholder-ink-muted/60 focus:outline-none focus:border-ink-dark transition-colors rounded-sm resize-none"
+                            ></textarea>
+                            <div class="flex justify-end mt-3">
+                                <button type="submit" class="border border-gold-line px-7 py-2.5 text-sm tracking-[0.18em] text-ink-dark hover:bg-gold-line/10 transition-colors rounded-sm">
+                                    留下感受
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- 留言清單（預設空狀態） -->
+                        <div id="comment-list" class="space-y-4">
+                            <p id="empty-comments-msg" class="text-sm text-ink-muted/80 py-6 border-t border-b border-gold-line/30 text-center">
+                                目前尚無留言，歡迎寫下你的第一段感受。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 【行動卡】 -->
+                    <div>
+                        <h3 class="font-serif text-xl tracking-[0.12em] text-ink-dark mb-3">行動卡</h3>
+                        <p class="text-sm text-ink-muted mb-6">
+                            寫下「一個可以聯絡的人」（例如：好久沒傳訊息的朋友、家人、鄰居）。不記名、不公開顯示，僅在你的畫面上留下一張提醒小卡。
+                        </p>
+
+                        <form id="action-card-form" class="mb-8">
+                            <input
+                                type="text"
+                                id="action-card-input"
+                                placeholder="例如：好久沒聯絡的阿姨、搬家後的老朋友..."
+                                class="w-full bg-warm-white border border-gold-line/60 px-4 py-3.5 text-sm md:text-base text-ink-dark placeholder-ink-muted/60 focus:outline-none focus:border-ink-dark transition-colors rounded-sm"
+                            >
+                            <div class="flex justify-end mt-3">
+                                <button type="submit" class="border border-gold-line px-7 py-2.5 text-sm tracking-[0.18em] text-ink-dark hover:bg-gold-line/10 transition-colors rounded-sm">
+                                    生成行動卡
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- 行動卡顯示區 -->
+                        <div id="action-card-display" class="hidden border border-gold-line bg-pale-blue/40 p-8 rounded-sm text-center">
+                            <span class="text-[11px] tracking-[0.25em] text-gold-line block mb-4">個人行動提醒卡</span>
+                            <p class="text-xs text-ink-muted mb-3">離開這裡之後，試著聯絡：</p>
+                            <p id="action-card-text" class="font-serif text-2xl tracking-[0.12em] text-ink-dark mb-6"></p>
+                            <div class="w-10 h-px bg-gold-line/60 mx-auto mb-5"></div>
+                            <p class="text-xs text-ink-muted leading-relaxed">
+                                不需要長篇大論，<br>一則「你最近還好嗎？」就已經足夠。
+                            </p>
+                            <button id="clear-action-card" class="mt-6 text-xs text-ink-muted underline underline-offset-4 hover:text-ink-dark transition-colors">
+                                清除此卡片
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 9. 頁尾（Footer） -->
+    <footer class="py-16 md:py-20 px-6 bg-warm-white border-t border-gold-line/40 text-ink-muted">
+        <div class="max-w-5xl mx-auto">
+            <div class="space-y-3">
+                <p class="font-serif text-lg tracking-[0.18em] text-ink-dark">
+                    無名之主
+                </p>
+                <p class="text-sm">中國文化大學大眾傳播學系</p>
+                <p class="text-sm pt-2">組員：周曉妍、楊皙媛、滕一超</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 互動與捲動動畫腳本 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. 手機版選單開關
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                iconOpen.classList.toggle('hidden', isHidden);
+                iconClose.classList.toggle('hidden', !isHidden);
+            }
+
+            menuBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMenu();
+                    }
+                });
+            });
+
+            // 2. 微弱捲動淡入（IntersectionObserver）
+            const fadeElements = document.querySelectorAll('.fade-section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12
+            });
+
+            fadeElements.forEach(el => observer.observe(el));
+
+            // 3. 互動反思：感受留言區（localStorage）
+            const STORAGE_COMMENTS_KEY = 'nameless_host_comments_v1';
+            const commentForm = document.getElementById('comment-form');
+            const commentInput = document.getElementById('comment-input');
+            const commentList = document.getElementById('comment-list');
+            const emptyMsg = document.getElementById('empty-comments-msg');
+
+            function loadComments() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_COMMENTS_KEY);
+                    return saved ? JSON.parse(saved) : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function renderComments() {
+                const comments = loadComments();
+                // 清除舊項目（保留空狀態提示元件的邏輯）
+                commentList.innerHTML = '';
+
+                if (comments.length === 0) {
+                    const p = document.createElement('p');
+                    p.id = 'empty-comments-msg';
+                    p.className = 'text-sm text-ink-muted/80 py-6 border-t border-b border-gold-line/30 text-center';
+                    p.textContent = '目前尚無留言，歡迎寫下你的第一段感受。';
+                    commentList.appendChild(p);
+                    return;
+                }
+
+                comments.slice().reverse().forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'border border-gold-line/40 bg-pale-blue/30 p-5 rounded-sm';
+                    const text = document.createElement('p');
+                    text.className = 'text-sm md:text-[15px] text-ink-dark leading-[1.85] whitespace-pre-wrap';
+                    text.textContent = item.text;
+                    card.appendChild(text);
+                    commentList.appendChild(card);
+                });
+            }
+
+            commentForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const value = commentInput.value.trim();
+                if (!value) return;
+
+                const comments = loadComments();
+                comments.push({ text: value, ts: Date.now() });
+                try {
+                    localStorage.setItem(STORAGE_COMMENTS_KEY, JSON.stringify(comments));
+                } catch (err) {
+                    // 忽略無痕模式或儲存空間限制錯誤
+                }
+                commentInput.value = '';
+                renderComments();
+            });
+
+            renderComments();
+
+            // 4. 互動反思：行動卡（localStorage，僅本機顯示）
+            const STORAGE_ACTION_KEY = 'nameless_host_action_card_v1';
+            const actionForm = document.getElementById('action-card-form');
+            const actionInput = document.getElementById('action-card-input');
+            const actionDisplay = document.getElementById('action-card-display');
+            const actionText = document.getElementById('action-card-text');
+            const clearActionBtn = document.getElementById('clear-action-card');
+
+            function renderActionCard() {
+                let savedText = '';
+                try {
+                    savedText = localStorage.getItem(STORAGE_ACTION_KEY) || '';
+                } catch (e) {
+                    savedText = '';
+                }
+
+                if (savedText) {
+                    actionText.textContent = savedText;
+                    actionDisplay.classList.remove('hidden');
+                } else {
+                    actionDisplay.classList.add('hidden');
+                }
+            }
+
+            actionForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const value = actionInput.value.trim();
+                if (!value) return;
+                try {
+                    localStorage.setItem(STORAGE_ACTION_KEY, value);
+                } catch (err) {}
+                actionInput.value = '';
+                renderActionCard();
+            });
+
+            clearActionBtn.addEventListener('click', () => {
+                try {
+                    localStorage.removeItem(STORAGE_ACTION_KEY);
+                } catch (err) {}
+                renderActionCard();
+            });
+
+            renderActionCard();
+        });
+    </script>
+</body>
+</html>
