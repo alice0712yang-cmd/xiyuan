@@ -1,672 +1,655 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="scroll-smooth">
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>無名之主｜線上展覽</title>
-    <!-- 引入 Google Fonts：Noto Serif TC（標題）與 Noto Sans TC（內文） -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <!-- 引入 Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'warm-white': '#F7F6F2',
-                        'pale-blue': '#ECEFF1',
-                        'ink-dark': '#2B2F33',
-                        'ink-muted': '#55606A',
-                        'gold-line': '#B8A27A',
-                    },
-                    fontFamily: {
-                        serif: ['"Noto Serif TC"', 'serif'],
-                        sans: ['"Noto Sans TC"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* 基礎排版與平滑捲動設定 */
-        body {
-            background-color: #F7F6F2;
-            color: #2B2F33;
-            font-family: "Noto Sans TC", sans-serif;
-            font-size: 16px;
-            line-height: 1.85;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-        }
-        @media (min-width: 768px) {
-            body {
-                font-size: 17px;
-            }
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《無名之主》線上展間</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #fbfaf7;
+      --ink: #252b33;
+      --muted: #5c6672;
+      --slate: #4c5d70;
+      --gold: #b8a378;
+      --line: #dcd6c8;
+      --max: 860px;
+    }
 
-        /* 微弱的捲動淡入效果 */
-        .fade-section {
-            opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.9s ease-out, transform 0.9s ease-out;
-        }
-        .fade-section.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        /* 導覽列毛玻璃微透質感 */
-        .nav-glass {
-            background-color: rgba(247, 246, 242, 0.92);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-        }
-    </style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.9;
+      font-size: 18px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* 導覽列 */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 244, 239, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+    }
+
+    nav.desktop-nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    nav.desktop-nav a:hover {
+      color: var(--ink);
+    }
+
+    .menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 6px 12px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      padding: 10px 20px 18px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    .mobile-nav.open {
+      display: flex;
+    }
+
+    /* 主內容 */
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .hero {
+      padding: 96px 0 88px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: var(--slate);
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(36px, 7vw, 58px);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0 0 36px;
+      font-size: clamp(19px, 3vw, 24px);
+      color: var(--muted);
+    }
+
+    .lead-copy {
+      margin: 0 0 28px;
+      font-size: clamp(22px, 3.6vw, 30px);
+      color: var(--ink);
+      border-left: 2px solid var(--gold);
+      padding-left: 18px;
+    }
+
+    .one-line {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    section.zone {
+      padding: 84px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .zone-tag {
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin: 0 0 28px;
+      font-size: clamp(26px, 4.5vw, 34px);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    p {
+      margin: 0 0 18px;
+    }
+
+    /* 詞彙對照 */
+    .triad {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin: 28px 0 36px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 22px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--slate);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    /* 數據 */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 24px;
+    }
+
+    .stat .num {
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 500;
+      color: var(--slate);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .stat .label {
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    /* 角色列表 */
+    .roles {
+      display: grid;
+      gap: 18px;
+    }
+
+    .role-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 24px;
+    }
+
+    .role-item strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--slate);
+      margin-bottom: 6px;
+    }
+
+    /* 提問 */
+    .questions {
+      margin-top: 28px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .q-box {
+      padding: 26px 28px;
+      background: var(--surface);
+      border-left: 3px solid var(--gold);
+      font-size: clamp(20px, 3.2vw, 25px);
+    }
+
+    /* 第五區 影像紀錄（純文字與留白） */
+    .notes-stream {
+      display: grid;
+      gap: 36px;
+      margin-top: 24px;
+    }
+
+    .note-line {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 40px 30px;
+      font-size: 20px;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    /* 第六區 互動反思 */
+    .reflection-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 26px;
+    }
+
+    .panel h3 {
+      margin: 0 0 10px;
+      font-size: 21px;
+      font-weight: 500;
+    }
+
+    .hint {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    textarea,
+    input[type="text"] {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    button.btn {
+      font-family: inherit;
+      font-size: 15px;
+      padding: 10px 18px;
+      background: var(--slate);
+      color: #fbfaf7;
+      border: none;
+      cursor: pointer;
+    }
+
+    button.btn.secondary {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      margin-left: 8px;
+    }
+
+    .wall {
+      margin-top: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .wall-item {
+      padding: 14px 16px;
+      background: var(--bg);
+      border-left: 2px solid var(--gold);
+      font-size: 16px;
+    }
+
+    .action-card {
+      margin-top: 18px;
+      padding: 22px;
+      background: var(--bg);
+      border: 1px solid var(--gold);
+    }
+
+    .action-card .who {
+      font-size: 22px;
+      color: var(--slate);
+      margin: 6px 0;
+    }
+
+    /* 頁尾 */
+    footer.site-footer {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 64px 22px 84px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    footer .title {
+      font-size: 20px;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 760px) {
+      nav.desktop-nav {
+        display: none;
+      }
+
+      .menu-btn {
+        display: inline-block;
+      }
+
+      .triad,
+      .stats,
+      .reflection-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 68px 0 64px;
+      }
+
+      section.zone {
+        padding: 60px 0;
+      }
+    }
+  </style>
 </head>
-<body class="bg-warm-white text-ink-dark selection:bg-gold-line/20 selection:text-ink-dark">
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#top">《無名之主》</a>
+      <nav class="desktop-nav" aria-label="展區導覽">
+        <a href="#z1">議題背景</a>
+        <a href="#z2">生命故事</a>
+        <a href="#z3">家庭關係</a>
+        <a href="#z4">高齡照顧</a>
+        <a href="#z5">影像紀錄</a>
+        <a href="#z6">互動反思</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false">選單</button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="手機版展區導覽">
+      <a href="#z1">第一區 議題背景</a>
+      <a href="#z2">第二區 生命故事</a>
+      <a href="#z3">第三區 家庭關係</a>
+      <a href="#z4">第四區 高齡照顧</a>
+      <a href="#z5">第五區 影像紀錄</a>
+      <a href="#z6">第六區 互動反思</a>
+    </nav>
+  </header>
 
-    <!-- 頂部固定導覽列 -->
-    <header class="fixed top-0 left-0 right-0 z-50 nav-glass border-b border-gold-line/30">
-        <div class="max-w-6xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
-            <!-- 展名標誌 -->
-            <a href="#hero" class="font-serif text-lg tracking-[0.2em] text-ink-dark hover:text-ink-muted transition-colors whitespace-nowrap">
-                無名之主
-            </a>
+  <main id="top">
+    <!-- 首頁 -->
+    <section class="hero">
+      <div class="eyebrow">中國文化大學大眾傳播學系</div>
+      <h1>《無名之主》</h1>
+      <p class="subtitle">看見被忽略的生命，重新思考人與人的連結</p>
+      <p class="lead-copy">他有名字。只是沒有人來。</p>
+      <p class="one-line">這檔展覽談的是「有名無主」的死亡背後，關係斷鏈的日常——當一個人離開時，誰會先發現。</p>
+    </section>
 
-            <!-- 桌面版導覽連結 -->
-            <nav class="hidden lg:flex items-center space-x-5 text-[13px] tracking-wider text-ink-muted">
-                <a href="#hero" class="hover:text-ink-dark transition-colors">首頁</a>
-                <a href="#sec-01" class="hover:text-ink-dark transition-colors">01 議題背景</a>
-                <a href="#sec-02" class="hover:text-ink-dark transition-colors">02 生命故事</a>
-                <a href="#sec-03" class="hover:text-ink-dark transition-colors">03 家庭關係</a>
-                <a href="#sec-04" class="hover:text-ink-dark transition-colors">04 高齡照顧</a>
-                <a href="#sec-05" class="hover:text-ink-dark transition-colors">05 影像紀錄</a>
-                <a href="#sec-06" class="hover:text-ink-dark transition-colors">06 互動反思</a>
-                <a href="#about" class="hover:text-ink-dark transition-colors border-l border-gold-line/40 pl-5">關於與揭露</a>
-            </nav>
+    <!-- 第一區 議題背景 -->
+    <section class="zone" id="z1">
+      <div class="zone-tag">ZONE 01</div>
+      <h2>第一區 議題背景</h2>
+      <p>先分清楚三個常被混用的詞：<strong>獨居 ≠ 孤立</strong>。</p>
+      <div class="triad">
+        <div class="card">
+          <h3>獨居</h3>
+          <p>一個人住的居住狀態。可以很自在、有選擇，不一定代表沒有支持。</p>
+        </div>
+        <div class="card">
+          <h3>孤立</h3>
+          <p>缺乏情感連結與求助網絡的狀態。即使同住或住在都市裡，也可能在關鍵時刻沒有人接住。</p>
+        </div>
+        <div class="card">
+          <h3>有名無主</h3>
+          <p>身分可辨識，但公告尋親後仍無人出面認領或處理後事的案件。</p>
+        </div>
+      </div>
 
-            <!-- 手機版選單按鈕 -->
-            <button id="menu-btn" aria-label="開啟選單" class="lg:hidden p-2 text-ink-dark focus:outline-none">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.2">
-                    <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-                    <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
+      <div class="stats">
+        <div class="stat">
+          <div class="num">2,850 筆</div>
+          <div class="label">2020 年至 2026 年 6 月政府死亡公告</div>
+        </div>
+        <div class="stat">
+          <div class="num">74 → 730 件</div>
+          <div class="label">「有名無主」案件（2020 年至 2025 年）</div>
+        </div>
+        <div class="stat">
+          <div class="num">95%</div>
+          <div class="label">公告尋親近一個月後仍無親屬認領</div>
+        </div>
+        <div class="stat">
+          <div class="num">35.5%</div>
+          <div class="label">「有名無主」往生者未滿 65 歲占比</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第二區 生命故事 -->
+    <section class="zone" id="z2">
+      <div class="zone-tag">ZONE 02</div>
+      <h2>第二區 生命故事</h2>
+      <p>本區不放未授權的個人故事，只呈現第一線角色的交會位置：</p>
+      <div class="roles">
+        <div class="role-item">
+          <strong>里長</strong>
+          <p>最靠近家戶門牌的人，常是第一線察覺信箱滿溢、燈火久未亮起或鄰里異狀的眼睛。</p>
+        </div>
+        <div class="role-item">
+          <strong>公務員</strong>
+          <p>在行政與社福制度之間接手通報、核對身分與公告程序的人，見證法規與人情之間的縫隙。</p>
+        </div>
+        <div class="role-item">
+          <strong>殯葬業者</strong>
+          <p>送走最後一程的人；在沒有家屬到場的告別裡，替無人認領的生命完成基本的尊嚴。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第三區 家庭關係 -->
+    <section class="zone" id="z3">
+      <div class="zone-tag">ZONE 03</div>
+      <h2>第三區 家庭關係</h2>
+      <p>家庭結構變小、跨代互動減少，支持網絡往往在不知不覺中變薄。</p>
+      <div class="questions">
+        <div class="q-box">上一次和家人說話是什麼時候？</div>
+        <div class="q-box">如果三天沒消息，誰會發現？</div>
+      </div>
+    </section>
+
+    <!-- 第四區 高齡照顧 -->
+    <section class="zone" id="z4">
+      <div class="zone-tag">ZONE 04</div>
+      <h2>第四區 高齡照顧</h2>
+      <div class="stats">
+        <div class="stat">
+          <div class="num">118.2 萬人</div>
+          <div class="label">65 歲以上一人戶長者（2025 年 6 月底）</div>
+        </div>
+        <div class="stat">
+          <div class="num">25.8%</div>
+          <div class="label">一人戶長者占整體長者比例</div>
+        </div>
+      </div>
+      <p style="margin-top: 24px;">
+        社區關懷資源查詢方向：可向所在地縣市政府社會局／處、區公所社福課、1966 長照專線，或里辦公處與社區關懷據點洽詢最新列冊與訪視服務（實際服務項目與聯絡資訊以各縣市公告為準）。
+      </p>
+    </section>
+
+    <!-- 第五區 影像紀錄 -->
+    <section class="zone" id="z5">
+      <div class="zone-tag">ZONE 05</div>
+      <h2>第五區 影像紀錄</h2>
+      <p>以留白、排版與文字敘事呈現獨自生活的日常。</p>
+      <div class="notes-stream">
+        <div class="note-line">門口的拖鞋與未拆封的帳單，安靜地停在玄關。</div>
+        <div class="note-line">餐桌上的單人份碗筷，日子照常翻頁，卻少了一句對坐的寒暄。</div>
+        <div class="note-line">深夜亮起的手機螢幕，通知框安靜下來之後，房間只剩呼吸聲。</div>
+      </div>
+    </section>
+
+    <!-- 第六區 互動反思 -->
+    <section class="zone" id="z6">
+      <div class="zone-tag">ZONE 06</div>
+      <h2>第六區 互動反思</h2>
+      <div class="reflection-grid">
+        <div class="panel">
+          <h3>不記名留言區</h3>
+          <p class="hint">寫下你看完這趟展間後的感受。</p>
+          <textarea id="noteInput" rows="4" placeholder="不記名，寫下你的感受..."></textarea>
+          <button class="btn" id="addNoteBtn" type="button">留下感受</button>
+          <div class="wall" id="noteWall"></div>
         </div>
 
-        <!-- 手機版收合選單 -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-warm-white border-b border-gold-line/30 px-6 py-5 space-y-3 text-sm tracking-wider text-ink-muted">
-            <a href="#hero" class="block py-1.5 hover:text-ink-dark mobile-link">首頁</a>
-            <a href="#sec-01" class="block py-1.5 hover:text-ink-dark mobile-link">01 議題背景</a>
-            <a href="#sec-02" class="block py-1.5 hover:text-ink-dark mobile-link">02 生命故事</a>
-            <a href="#sec-03" class="block py-1.5 hover:text-ink-dark mobile-link">03 家庭關係</a>
-            <a href="#sec-04" class="block py-1.5 hover:text-ink-dark mobile-link">04 高齡照顧</a>
-            <a href="#sec-05" class="block py-1.5 hover:text-ink-dark mobile-link">05 影像紀錄</a>
-            <a href="#sec-06" class="block py-1.5 hover:text-ink-dark mobile-link">06 互動反思</a>
-            <div class="border-t border-gold-line/30 my-2"></div>
-            <a href="#about" class="block py-1.5 hover:text-ink-dark mobile-link">關於與揭露</a>
+        <div class="panel">
+          <h3>行動卡</h3>
+          <p class="hint">寫下一個你現在就可以聯絡的人（不記名、留給自己帶走）。</p>
+          <input type="text" id="personInput" placeholder="例如：好久沒聯絡的阿姨、搬家後的老朋友..." />
+          <button class="btn" id="makeCardBtn" type="button">生成行動卡</button>
+          <div id="actionCardSlot"></div>
         </div>
-    </header>
+      </div>
+    </section>
+  </main>
 
-    <main>
-        <!-- 1. 首頁（Hero） -->
-        <section id="hero" class="min-h-screen flex flex-col justify-center items-center px-6 pt-24 pb-20 text-center relative bg-warm-white">
-            <div class="max-w-3xl mx-auto fade-section visible">
-                <p class="text-xs md:text-sm tracking-[0.22em] text-ink-muted mb-10 md:mb-12">
-                    中國文化大學大眾傳播學系
-                </p>
+  <footer class="site-footer">
+    <div class="title">《無名之主》</div>
+    <div>中國文化大學大眾傳播學系</div>
+    <div>組員：周曉妍、楊皙媛、滕一超</div>
+  </footer>
 
-                <!-- 淡金極簡垂直細線 -->
-                <div class="w-px h-10 bg-gold-line/70 mx-auto mb-8"></div>
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileNav = document.getElementById("mobileNav");
+    menuBtn.addEventListener("click", () => {
+      const open = mobileNav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    mobileNav.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        mobileNav.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
 
-                <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-light tracking-[0.28em] text-ink-dark pl-[0.28em] mb-6">
-                    無名之主
-                </h1>
+    const NOTE_KEY = "nameless_notes_v1";
+    const PERSON_KEY = "nameless_person_v1";
+    const noteInput = document.getElementById("noteInput");
+    const addNoteBtn = document.getElementById("addNoteBtn");
+    const noteWall = document.getElementById("noteWall");
 
-                <p class="font-serif text-base md:text-lg tracking-[0.12em] text-ink-muted mb-12">
-                    看見被忽略的生命，重新思考人與人的連結
-                </p>
+    function renderNotes() {
+      let list = [];
+      try {
+        list = JSON.parse(localStorage.getItem(NOTE_KEY) || "[]");
+      } catch (e) {
+        list = [];
+      }
+      noteWall.innerHTML = "";
+      list.forEach((text) => {
+        const div = document.createElement("div");
+        div.className = "wall-item";
+        div.textContent = text;
+        noteWall.appendChild(div);
+      });
+    }
 
-                <div class="w-16 h-px bg-gold-line mx-auto mb-10"></div>
+    addNoteBtn.addEventListener("click", () => {
+      const val = noteInput.value.trim();
+      if (!val) return;
+      let list = [];
+      try {
+        list = JSON.parse(localStorage.getItem(NOTE_KEY) || "[]");
+      } catch (e) {
+        list = [];
+      }
+      list.unshift(val);
+      localStorage.setItem(NOTE_KEY, JSON.stringify(list.slice(0, 30)));
+      noteInput.value = "";
+      renderNotes();
+    });
 
-                <p class="font-serif text-2xl sm:text-3xl md:text-4xl font-light tracking-[0.15em] text-ink-dark mb-10">
-                    他有名字。只是沒有人來。
-                </p>
+    const personInput = document.getElementById("personInput");
+    const makeCardBtn = document.getElementById("makeCardBtn");
+    const actionCardSlot = document.getElementById("actionCardSlot");
 
-                <p class="text-sm sm:text-base text-ink-muted max-w-xl mx-auto leading-[1.95] mb-14 font-light">
-                    本展探討「有名無主」現象、人際關係的斷鏈，以及在一個獨自生活的日常裡，究竟誰會第一個發現異狀。
-                </p>
-
-                <a href="#sec-01" class="inline-block border border-gold-line px-10 py-3.5 text-sm tracking-[0.22em] text-ink-dark hover:bg-gold-line/10 transition-colors rounded-sm">
-                    進入展間
-                </a>
-            </div>
-        </section>
-
-        <!-- 2. 第一區｜議題背景 -->
-        <section id="sec-01" class="py-24 md:py-32 px-6 bg-pale-blue border-t border-gold-line/20">
-            <div class="max-w-5xl mx-auto fade-section">
-                <div class="mb-14 md:mb-16">
-                    <span class="font-serif text-sm tracking-[0.2em] text-gold-line block mb-2">01</span>
-                    <h2 class="font-serif text-3xl md:text-4xl font-light tracking-[0.14em] text-ink-dark">議題背景</h2>
-                    <div class="w-12 h-px bg-gold-line mt-5"></div>
-                </div>
-
-                <!-- 三個概念區分（三欄卡片） -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-20">
-                    <article class="border border-gold-line/60 bg-warm-white/80 p-7 md:p-8 rounded-sm">
-                        <h3 class="font-serif text-xl tracking-[0.12em] text-ink-dark mb-4 pb-3 border-b border-gold-line/30">
-                            獨居
-                        </h3>
-                        <p class="text-ink-muted text-[15px] md:text-base leading-[1.9]">
-                            指居住型態上單獨居住於一戶。獨居是一種生活選擇或生命階段的狀態，獨居不等於孤立。
-                        </p>
-                    </article>
-
-                    <article class="border border-gold-line/60 bg-warm-white/80 p-7 md:p-8 rounded-sm">
-                        <h3 class="font-serif text-xl tracking-[0.12em] text-ink-dark mb-4 pb-3 border-b border-gold-line/30">
-                            孤立
-                        </h3>
-                        <p class="text-ink-muted text-[15px] md:text-base leading-[1.9]">
-                            指缺乏穩定的社會支持網絡與日常情感連結。即使與人同住，也可能處於心理與社會的孤立之中。
-                        </p>
-                    </article>
-
-                    <article class="border border-gold-line/60 bg-warm-white/80 p-7 md:p-8 rounded-sm">
-                        <h3 class="font-serif text-xl tracking-[0.12em] text-ink-dark mb-4 pb-3 border-b border-gold-line/30">
-                            有名無主
-                        </h3>
-                        <p class="text-ink-muted text-[15px] md:text-base leading-[1.9]">
-                            指往生者身分可確認（有姓名、戶籍），但經公告尋親後，仍無親屬出面認領或處理身後事的情況。
-                        </p>
-                    </article>
-                </div>
-
-                <!-- 數據呈現（嚴格標註來源與限制） -->
-                <div class="border-t border-b border-gold-line/50 py-10 md:py-12 space-y-10">
-                    <div>
-                        <p class="font-serif text-lg md:text-xl text-ink-dark leading-[1.9] mb-3">
-                            《報導者》盤點 2020 年至 2026 年 6 月共 <span class="font-medium border-b border-gold-line/70 pb-0.5">2,850</span> 筆政府死亡公告，「有名無主」案件 2020 年 <span class="font-medium border-b border-gold-line/70 pb-0.5">74</span> 件、2025 年 <span class="font-medium border-b border-gold-line/70 pb-0.5">730</span> 件，公告尋親近一個月後仍有 <span class="font-medium border-b border-gold-line/70 pb-0.5">95%</span> 無親屬認領。
-                        </p>
-                        <p class="text-xs md:text-sm text-ink-muted leading-relaxed">
-                            ※ 來源與限制：《報導者》專題《無人知曉的死亡》（註：本展《無名之主》為小組自訂展名，與報導專題不同名）。此為媒體盤點公告之結果，並非政府的全國孤獨死統計；台灣目前尚無完整的官方全國統計。
-                        </p>
-                    </div>
-
-                    <div class="w-full h-px bg-gold-line/25"></div>
-
-                    <div>
-                        <p class="font-serif text-lg md:text-xl text-ink-dark leading-[1.9] mb-3">
-                            「有名無主」往生者中，未滿 65 歲占 <span class="font-medium border-b border-gold-line/70 pb-0.5">35.5%</span>。
-                        </p>
-                        <p class="text-xs md:text-sm text-ink-muted leading-relaxed">
-                            ※ 來源與限制：同上，取自《報導者》專題《無人知曉的死亡》公告盤點統計，僅反映公告案件結構。
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. 第二區｜生命故事 -->
-        <section id="sec-02" class="py-24 md:py-32 px-6 bg-warm-white border-t border-gold-line/20">
-            <div class="max-w-5xl mx-auto fade-section">
-                <div class="mb-10 md:mb-12">
-                    <span class="font-serif text-sm tracking-[0.2em] text-gold-line block mb-2">02</span>
-                    <h2 class="font-serif text-3xl md:text-4xl font-light tracking-[0.14em] text-ink-dark">生命故事</h2>
-                    <div class="w-12 h-px bg-gold-line mt-5"></div>
-                </div>
-
-                <p class="text-ink-muted max-w-3xl leading-[1.95] mb-14">
-                    本展尊重逝者隱私與倫理，不刊登未經授權之個人生命故事、姓名、住處或案件細節。以下僅呈現「有名無主」案件背後，幾類第一線工作者的角色位置：
-                </p>
-
-                <!-- 三張簡約文字卡 -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-                    <div class="border-t border-gold-line pt-6 pb-4">
-                        <h3 class="font-serif text-xl tracking-[0.1em] text-ink-dark mb-4">里長</h3>
-                        <p class="text-ink-muted text-[15px] md:text-base leading-[1.9]">
-                            在社區第一線接收鄰里通報、協助聯繫已知家屬、並與相關單位確認居住狀況。
-                        </p>
-                    </div>
-
-                    <div class="border-t border-gold-line pt-6 pb-4">
-                        <h3 class="font-serif text-xl tracking-[0.1em] text-ink-dark mb-4">公務員<span class="block text-sm font-sans text-ink-muted mt-1 tracking-normal">（戶政、警政、社政等）</span></h3>
-                        <p class="text-ink-muted text-[15px] md:text-base leading-[1.9]">
-                            負責身分比對、戶籍與親屬清查、依法發布死亡認領公告與行政流程協調。
-                        </p>
-                    </div>
-
-                    <div class="border-t border-gold-line pt-6 pb-4">
-                        <h3 class="font-serif text-xl tracking-[0.1em] text-ink-dark mb-4">殯葬業者</h3>
-                        <p class="text-ink-muted text-[15px] md:text-base leading-[1.9]">
-                            於無家屬認領的情況下，依相關規範協助大體接運、安置與後續身後事宜的執行。
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. 第三區｜家庭關係 -->
-        <section id="sec-03" class="py-24 md:py-32 px-6 bg-pale-blue border-t border-gold-line/20">
-            <div class="max-w-4xl mx-auto fade-section">
-                <div class="mb-12">
-                    <span class="font-serif text-sm tracking-[0.2em] text-gold-line block mb-2">03</span>
-                    <h2 class="font-serif text-3xl md:text-4xl font-light tracking-[0.14em] text-ink-dark">家庭關係</h2>
-                    <div class="w-12 h-px bg-gold-line mt-5"></div>
-                </div>
-
-                <p class="text-ink-muted text-base md:text-lg leading-[2] mb-20 max-w-2xl">
-                    隨著家庭結構變小、人口流動增加，原本緊密的親屬支持網絡逐漸變薄。關係的斷裂往往不是戲劇性的決裂，而是日復一日沒有開口的沉默。
-                </p>
-
-                <!-- 兩個置中大字提問（以淡金細線上下夾框，留白充足） -->
-                <div class="space-y-12 md:space-y-16 text-center">
-                    <div class="border-t border-b border-gold-line/70 py-12 md:py-16 px-4">
-                        <p class="font-serif text-2xl sm:text-3xl md:text-4xl font-light tracking-[0.12em] text-ink-dark leading-relaxed">
-                            「上一次和家人說話是什麼時候？」
-                        </p>
-                    </div>
-
-                    <div class="border-t border-b border-gold-line/70 py-12 md:py-16 px-4">
-                        <p class="font-serif text-2xl sm:text-3xl md:text-4xl font-light tracking-[0.12em] text-ink-dark leading-relaxed">
-                            「如果三天沒消息，誰會發現？」
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. 第四區｜高齡照顧 -->
-        <section id="sec-04" class="py-24 md:py-32 px-6 bg-warm-white border-t border-gold-line/20">
-            <div class="max-w-5xl mx-auto fade-section">
-                <div class="mb-14">
-                    <span class="font-serif text-sm tracking-[0.2em] text-gold-line block mb-2">04</span>
-                    <h2 class="font-serif text-3xl md:text-4xl font-light tracking-[0.14em] text-ink-dark">高齡照顧</h2>
-                    <div class="w-12 h-px bg-gold-line mt-5"></div>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-12 items-start">
-                    <!-- 數據卡 -->
-                    <div class="lg:col-span-5 border border-gold-line/70 bg-pale-blue/50 p-8 md:p-10 rounded-sm">
-                        <p class="text-xs tracking-[0.18em] text-ink-muted mb-4">統計基準：2025 年 6 月底</p>
-                        <h3 class="font-serif text-base tracking-[0.1em] text-ink-dark mb-6">65 歲以上一人戶長者</h3>
-                        <div class="space-y-2 mb-6">
-                            <p class="font-serif text-4xl md:text-5xl font-light text-ink-dark tracking-wider">
-                                118.2 <span class="text-lg font-sans text-ink-muted">萬人</span>
-                            </p>
-                            <p class="text-sm text-ink-muted tracking-wide">
-                                占長者總數 <span class="text-ink-dark font-medium">25.8%</span>
-                            </p>
-                        </div>
-                        <div class="border-t border-gold-line/40 pt-4">
-                            <p class="text-xs text-ink-muted leading-relaxed">
-                                ※ 來源與限制：內政部統計。此數據反映「一人戶」的居住型態統計，不代表這些長者皆處於孤立狀態。
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- 社區關懷資源查詢方向 -->
-                    <div class="lg:col-span-7 lg:pl-6">
-                        <h3 class="font-serif text-xl tracking-[0.12em] text-ink-dark mb-6">
-                            社區關懷資源查詢方向
-                        </h3>
-                        <p class="text-xs text-ink-muted mb-8">
-                            （本展不刊登未經查核之個別地址與電話，僅提供官方查詢方向）
-                        </p>
-                        <ul class="space-y-6">
-                            <li class="flex items-start gap-4 border-b border-gold-line/30 pb-6">
-                                <span class="font-serif text-gold-line text-sm mt-1">01</span>
-                                <p class="text-ink-muted text-[15px] md:text-base leading-[1.9]">
-                                    可透過各縣市政府社會局官網查詢「社區照顧關懷據點」與「獨居老人服務」。
-                                </p>
-                            </li>
-                            <li class="flex items-start gap-4 border-b border-gold-line/30 pb-6">
-                                <span class="font-serif text-gold-line text-sm mt-1">02</span>
-                                <p class="text-ink-muted text-[15px] md:text-base leading-[1.9]">
-                                    可透過衛生福利部官方入口查詢「長照 2.0 相關資源與諮詢管道」。
-                                </p>
-                            </li>
-                            <li class="flex items-start gap-4 pb-2">
-                                <span class="font-serif text-gold-line text-sm mt-1">03</span>
-                                <p class="text-ink-muted text-[15px] md:text-base leading-[1.9]">
-                                    可就近向戶籍或居住地之區公所、里辦公處詢問社區鄰里互助資源。
-                                </p>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. 第五區｜影像紀錄（純文字、留白與排版） -->
-        <section id="sec-05" class="py-28 md:py-36 px-6 bg-pale-blue border-t border-gold-line/20">
-            <div class="max-w-3xl mx-auto fade-section">
-                <div class="mb-20 text-center">
-                    <span class="font-serif text-sm tracking-[0.2em] text-gold-line block mb-2">05</span>
-                    <h2 class="font-serif text-3xl md:text-4xl font-light tracking-[0.14em] text-ink-dark">影像紀錄</h2>
-                    <div class="w-12 h-px bg-gold-line mx-auto mt-5"></div>
-                </div>
-
-                <!-- 三段靜謐的純文字場景 -->
-                <div class="space-y-24 md:space-y-28">
-                    <div class="text-center md:text-left md:pl-8">
-                        <span class="text-xs tracking-[0.25em] text-gold-line block mb-4">場景一</span>
-                        <p class="font-serif text-xl sm:text-2xl md:text-[26px] font-light tracking-[0.12em] text-ink-dark leading-[2]">
-                            門口。鞋子整齊地擺著，<br class="hidden sm:inline">只夠一個人穿的空間。
-                        </p>
-                    </div>
-
-                    <div class="w-16 h-px bg-gold-line/50 mx-auto"></div>
-
-                    <div class="text-center md:text-right md:pr-8">
-                        <span class="text-xs tracking-[0.25em] text-gold-line block mb-4">場景二</span>
-                        <p class="font-serif text-xl sm:text-2xl md:text-[26px] font-light tracking-[0.12em] text-ink-dark leading-[2]">
-                            餐桌。只煮一人份的晚餐，<br class="hidden sm:inline">電視開著，是屋裡唯一的聲音。
-                        </p>
-                    </div>
-
-                    <div class="w-16 h-px bg-gold-line/50 mx-auto"></div>
-
-                    <div class="text-center">
-                        <span class="text-xs tracking-[0.25em] text-gold-line block mb-4">場景三</span>
-                        <p class="font-serif text-xl sm:text-2xl md:text-[26px] font-light tracking-[0.12em] text-ink-dark leading-[2]">
-                            手機。螢幕亮起來，多半是帳單通知、廣告推播，<br class="hidden sm:inline">很少是「你最近還好嗎？」
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. 第六區｜互動反思 -->
-        <section id="sec-06" class="py-24 md:py-32 px-6 bg-warm-white border-t border-gold-line/20">
-            <div class="max-w-5xl mx-auto fade-section">
-                <div class="mb-6">
-                    <span class="font-serif text-sm tracking-[0.2em] text-gold-line block mb-2">06</span>
-                    <h2 class="font-serif text-3xl md:text-4xl font-light tracking-[0.14em] text-ink-dark">互動反思</h2>
-                    <div class="w-12 h-px bg-gold-line mt-5"></div>
-                </div>
-
-                <p class="text-xs md:text-sm text-ink-muted mb-14">
-                    本展示區目前為本機瀏覽暫存（localStorage），未串接後端資料庫，不蒐集個人資料，亦完全不記名。
-                </p>
-
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-                    <!-- 【感受留言區】 -->
-                    <div>
-                        <h3 class="font-serif text-xl tracking-[0.12em] text-ink-dark mb-3">感受留言區</h3>
-                        <p class="text-sm text-ink-muted mb-6">看展後，是否有哪一句話停留在心裡？</p>
-
-                        <form id="comment-form" class="mb-10">
-                            <textarea
-                                id="comment-input"
-                                rows="4"
-                                placeholder="不記名，寫下你的感受..."
-                                class="w-full bg-warm-white border border-gold-line/60 p-4 text-sm md:text-base text-ink-dark placeholder-ink-muted/60 focus:outline-none focus:border-ink-dark transition-colors rounded-sm resize-none"
-                            ></textarea>
-                            <div class="flex justify-end mt-3">
-                                <button type="submit" class="border border-gold-line px-7 py-2.5 text-sm tracking-[0.18em] text-ink-dark hover:bg-gold-line/10 transition-colors rounded-sm">
-                                    留下感受
-                                </button>
-                            </div>
-                        </form>
-
-                        <!-- 留言清單（預設空狀態） -->
-                        <div id="comment-list" class="space-y-4">
-                            <p id="empty-comments-msg" class="text-sm text-ink-muted/80 py-6 border-t border-b border-gold-line/30 text-center">
-                                目前尚無留言，歡迎寫下你的第一段感受。
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- 【行動卡】 -->
-                    <div>
-                        <h3 class="font-serif text-xl tracking-[0.12em] text-ink-dark mb-3">行動卡</h3>
-                        <p class="text-sm text-ink-muted mb-6">
-                            寫下「一個可以聯絡的人」（例如：好久沒傳訊息的朋友、家人、鄰居）。不記名、不公開顯示，僅在你的畫面上留下一張提醒小卡。
-                        </p>
-
-                        <form id="action-card-form" class="mb-8">
-                            <input
-                                type="text"
-                                id="action-card-input"
-                                placeholder="例如：好久沒聯絡的阿姨、搬家後的老朋友..."
-                                class="w-full bg-warm-white border border-gold-line/60 px-4 py-3.5 text-sm md:text-base text-ink-dark placeholder-ink-muted/60 focus:outline-none focus:border-ink-dark transition-colors rounded-sm"
-                            >
-                            <div class="flex justify-end mt-3">
-                                <button type="submit" class="border border-gold-line px-7 py-2.5 text-sm tracking-[0.18em] text-ink-dark hover:bg-gold-line/10 transition-colors rounded-sm">
-                                    生成行動卡
-                                </button>
-                            </div>
-                        </form>
-
-                        <!-- 行動卡顯示區 -->
-                        <div id="action-card-display" class="hidden border border-gold-line bg-pale-blue/40 p-8 rounded-sm text-center">
-                            <span class="text-[11px] tracking-[0.25em] text-gold-line block mb-4">個人行動提醒卡</span>
-                            <p class="text-xs text-ink-muted mb-3">離開這裡之後，試著聯絡：</p>
-                            <p id="action-card-text" class="font-serif text-2xl tracking-[0.12em] text-ink-dark mb-6"></p>
-                            <div class="w-10 h-px bg-gold-line/60 mx-auto mb-5"></div>
-                            <p class="text-xs text-ink-muted leading-relaxed">
-                                不需要長篇大論，<br>一則「你最近還好嗎？」就已經足夠。
-                            </p>
-                            <button id="clear-action-card" class="mt-6 text-xs text-ink-muted underline underline-offset-4 hover:text-ink-dark transition-colors">
-                                清除此卡片
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 8. 關於／AI 揭露頁 -->
-        <section id="about" class="py-24 md:py-32 px-6 bg-pale-blue border-t border-gold-line/20">
-            <div class="max-w-4xl mx-auto fade-section">
-                <div class="mb-12">
-                    <span class="font-serif text-sm tracking-[0.2em] text-gold-line block mb-2">DISCLOSURE</span>
-                    <h2 class="font-serif text-3xl md:text-4xl font-light tracking-[0.14em] text-ink-dark">關於與 AI 協作揭露</h2>
-                    <div class="w-12 h-px bg-gold-line mt-5"></div>
-                </div>
-
-                <!-- 雙欄分工表 -->
-                <div class="grid grid-cols-1 md:grid-cols-2 border border-gold-line/60 bg-warm-white/70 rounded-sm overflow-hidden mb-10">
-                    <div class="p-8 md:border-r border-b md:border-b-0 border-gold-line/40">
-                        <h3 class="font-serif text-lg tracking-[0.15em] text-ink-dark mb-4 pb-2 border-b border-gold-line/30">
-                            人工主導
-                        </h3>
-                        <ul class="space-y-2.5 text-sm md:text-[15px] text-ink-muted leading-relaxed">
-                            <li>・ 展覽主題發想</li>
-                            <li>・ 六展區結構企劃</li>
-                            <li>・ 數據查核與篩選取捨</li>
-                            <li>・ 個人策展感想</li>
-                            <li>・ 最終定稿</li>
-                        </ul>
-                    </div>
-
-                    <div class="p-8">
-                        <h3 class="font-serif text-lg tracking-[0.15em] text-ink-dark mb-4 pb-2 border-b border-gold-line/30">
-                            AI 協助（Gemini）
-                        </h3>
-                        <ul class="space-y-2.5 text-sm md:text-[15px] text-ink-muted leading-relaxed">
-                            <li>・ 線上展間網站製作</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- 9. 頁尾（Footer） -->
-    <footer class="py-16 md:py-20 px-6 bg-warm-white border-t border-gold-line/40 text-ink-muted">
-        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
-            <div class="space-y-3">
-                <p class="font-serif text-lg tracking-[0.18em] text-ink-dark">
-                    無名之主
-                </p>
-                <p class="text-sm">中國文化大學大眾傳播學系</p>
-                <p class="text-sm pt-2">組員：周曉妍、楊皙媛、滕一超</p>
-            </div>
-
-            <div class="space-y-3 text-sm">
-                <p class="text-ink-dark tracking-[0.12em] font-medium mb-3">參考資料連結</p>
-                <p>
-                    <a href="https://www.twreporter.org/" target="_blank" rel="noopener noreferrer" class="hover:text-ink-dark underline underline-offset-4 decoration-gold-line/60 transition-colors">
-                        《報導者》專題《無人知曉的死亡》（官方網站）
-                    </a>
-                </p>
-                <p>
-                    <a href="https://www.moi.gov.tw/" target="_blank" rel="noopener noreferrer" class="hover:text-ink-dark underline underline-offset-4 decoration-gold-line/60 transition-colors">
-                        內政部戶政司／統計處人口統計資料（官方網站）
-                    </a>
-                </p>
-            </div>
+    function renderActionCard() {
+      const person = localStorage.getItem(PERSON_KEY) || "";
+      if (!person) {
+        actionCardSlot.innerHTML = "";
+        return;
+      }
+      actionCardSlot.innerHTML = `
+        <div class="action-card">
+          <div class="hint" style="margin:0;">離開這裡之後，試著聯絡：</div>
+          <div class="who" id="whoText"></div>
+          <div class="hint" style="margin:0 0 12px;">不需要長篇大論，一則「你最近還好嗎？」就已經足夠。</div>
+          <button class="btn secondary" id="clearCardBtn" type="button" style="margin-left:0;">清除此卡片</button>
         </div>
-    </footer>
+      `;
+      document.getElementById("whoText").textContent = person;
+      document.getElementById("clearCardBtn").addEventListener("click", () => {
+        localStorage.removeItem(PERSON_KEY);
+        renderActionCard();
+      });
+    }
 
-    <!-- 互動與捲動動畫腳本 -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // 1. 手機版選單開關
-            const menuBtn = document.getElementById('menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const iconOpen = document.getElementById('menu-icon-open');
-            const iconClose = document.getElementById('menu-icon-close');
-            const mobileLinks = document.querySelectorAll('.mobile-link');
+    makeCardBtn.addEventListener("click", () => {
+      const val = personInput.value.trim();
+      if (!val) return;
+      localStorage.setItem(PERSON_KEY, val);
+      personInput.value = "";
+      renderActionCard();
+    });
 
-            function toggleMenu() {
-                const isHidden = mobileMenu.classList.contains('hidden');
-                mobileMenu.classList.toggle('hidden');
-                iconOpen.classList.toggle('hidden', isHidden);
-                iconClose.classList.toggle('hidden', !isHidden);
-            }
-
-            menuBtn.addEventListener('click', toggleMenu);
-            mobileLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    if (!mobileMenu.classList.contains('hidden')) {
-                        toggleMenu();
-                    }
-                });
-            });
-
-            // 2. 微弱捲動淡入（IntersectionObserver）
-            const fadeElements = document.querySelectorAll('.fade-section');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, {
-                threshold: 0.12
-            });
-
-            fadeElements.forEach(el => observer.observe(el));
-
-            // 3. 互動反思：感受留言區（localStorage）
-            const STORAGE_COMMENTS_KEY = 'nameless_host_comments_v1';
-            const commentForm = document.getElementById('comment-form');
-            const commentInput = document.getElementById('comment-input');
-            const commentList = document.getElementById('comment-list');
-            const emptyMsg = document.getElementById('empty-comments-msg');
-
-            function loadComments() {
-                try {
-                    const saved = localStorage.getItem(STORAGE_COMMENTS_KEY);
-                    return saved ? JSON.parse(saved) : [];
-                } catch (e) {
-                    return [];
-                }
-            }
-
-            function renderComments() {
-                const comments = loadComments();
-                // 清除舊項目（保留空狀態提示元件的邏輯）
-                commentList.innerHTML = '';
-
-                if (comments.length === 0) {
-                    const p = document.createElement('p');
-                    p.id = 'empty-comments-msg';
-                    p.className = 'text-sm text-ink-muted/80 py-6 border-t border-b border-gold-line/30 text-center';
-                    p.textContent = '目前尚無留言，歡迎寫下你的第一段感受。';
-                    commentList.appendChild(p);
-                    return;
-                }
-
-                comments.slice().reverse().forEach(item => {
-                    const card = document.createElement('div');
-                    card.className = 'border border-gold-line/40 bg-pale-blue/30 p-5 rounded-sm';
-                    const text = document.createElement('p');
-                    text.className = 'text-sm md:text-[15px] text-ink-dark leading-[1.85] whitespace-pre-wrap';
-                    text.textContent = item.text;
-                    card.appendChild(text);
-                    commentList.appendChild(card);
-                });
-            }
-
-            commentForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const value = commentInput.value.trim();
-                if (!value) return;
-
-                const comments = loadComments();
-                comments.push({ text: value, ts: Date.now() });
-                try {
-                    localStorage.setItem(STORAGE_COMMENTS_KEY, JSON.stringify(comments));
-                } catch (err) {
-                    // 忽略無痕模式或儲存空間限制錯誤
-                }
-                commentInput.value = '';
-                renderComments();
-            });
-
-            renderComments();
-
-            // 4. 互動反思：行動卡（localStorage，僅本機顯示）
-            const STORAGE_ACTION_KEY = 'nameless_host_action_card_v1';
-            const actionForm = document.getElementById('action-card-form');
-            const actionInput = document.getElementById('action-card-input');
-            const actionDisplay = document.getElementById('action-card-display');
-            const actionText = document.getElementById('action-card-text');
-            const clearActionBtn = document.getElementById('clear-action-card');
-
-            function renderActionCard() {
-                let savedText = '';
-                try {
-                    savedText = localStorage.getItem(STORAGE_ACTION_KEY) || '';
-                } catch (e) {
-                    savedText = '';
-                }
-
-                if (savedText) {
-                    actionText.textContent = savedText;
-                    actionDisplay.classList.remove('hidden');
-                } else {
-                    actionDisplay.classList.add('hidden');
-                }
-            }
-
-            actionForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const value = actionInput.value.trim();
-                if (!value) return;
-                try {
-                    localStorage.setItem(STORAGE_ACTION_KEY, value);
-                } catch (err) {}
-                actionInput.value = '';
-                renderActionCard();
-            });
-
-            clearActionBtn.addEventListener('click', () => {
-                try {
-                    localStorage.removeItem(STORAGE_ACTION_KEY);
-                } catch (err) {}
-                renderActionCard();
-            });
-
-            renderActionCard();
-        });
-    </script>
+    renderNotes();
+    renderActionCard();
+  </script>
 </body>
 </html>
